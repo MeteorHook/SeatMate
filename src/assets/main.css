@@ -1,0 +1,94 @@
+@import './base.css';
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #eef2ff;
+  color: #1f2937;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* A4 横向打印：只保留座位表，直接在当前窗口打印（兼容 WebView2，不依赖 window.open） */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  html,
+  body,
+  #app {
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    overflow: visible;
+  }
+
+  .topbar,
+  .control-sidebar,
+  .student-panel,
+  .board-tools,
+  .board-message,
+  .modal-overlay {
+    display: none !important;
+  }
+
+  .app-shell,
+  .workspace {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  #seat-board {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible;
+    border: none;
+    box-shadow: none;
+    background: #fff;
+  }
+
+  .board-header {
+    padding: 6px 10px !important;
+  }
+
+  .board-body {
+    display: block;
+    overflow: visible !important;
+    padding: 8px !important;
+  }
+
+  .classroom-layout {
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    gap: 8px !important;
+  }
+
+  .podium.vertical {
+    height: 46% !important;
+    min-height: 260px !important;
+  }
+
+  .seat-grid,
+  .seat-row {
+    gap: 8px !important;
+  }
+
+  .seat {
+    break-inside: avoid;
+  }
+}
